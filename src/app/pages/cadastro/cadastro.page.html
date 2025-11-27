@@ -1,0 +1,48 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary" class="custom-header">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" icon="arrow-back-circle-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>CADASTRO</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="form-container">
+    <div class="ion-text-center ion-margin-bottom">
+      <h2 class="welcome-text">Bem-vindo ao Paraíso! 🪼</h2>
+      <p class="instruction-text">Crie sua conta para começar.</p>
+    </div>
+
+    <form [formGroup]="cadastroForm" (ngSubmit)="onCadastro()">
+
+      <ion-label class="custom-label">Email</ion-label>
+      <ion-item lines="none" class="custom-input">
+        <ion-input type="email" formControlName="email" placeholder="seu@email.com"></ion-input>
+      </ion-item>
+
+      <ion-label class="custom-label">Senha</ion-label>
+      <ion-item lines="none" class="custom-input">
+        <ion-input type="password" formControlName="senha" placeholder="Mínimo 6 caracteres"></ion-input>
+      </ion-item>
+
+      <ion-label class="custom-label">Confirmar Senha</ion-label>
+      <ion-item lines="none" class="custom-input">
+        <ion-input type="password" formControlName="confirmarSenha" placeholder="Repita a senha"></ion-input>
+      </ion-item>
+
+      <p *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</p>
+
+      <ion-button expand="block" type="submit" class="btn-register" shape="round">
+        CADASTRAR
+      </ion-button>
+
+      <div class="ion-text-center ion-margin-top login-link">
+        <p>Já tem uma conta? <a [routerLink]="['/login']">Faça Login</a></p>
+      </div>
+
+    </form>
+  </div>
+
+</ion-content>

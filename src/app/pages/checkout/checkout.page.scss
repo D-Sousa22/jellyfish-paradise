@@ -1,0 +1,68 @@
+$bg-color: #E0F7FA;
+$text-pink: #F48FB1;
+$btn-color: #00695C; // Verde escuro para confirmação
+
+ion-toolbar {
+  --background: #B2EBF2;
+  --color: #006064;
+  font-weight: bold;
+}
+
+.resumo-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  
+  h3 {
+    margin: 0 0 10px 0;
+    color: #006064;
+    font-size: 1.2rem;
+  }
+  p {
+    font-size: 1.2rem;
+    color: $text-pink;
+  }
+}
+
+.section-title {
+  color: #006064;
+  margin-bottom: 10px;
+  margin-top: 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.custom-input {
+  --background: white;
+  border: 1px solid #B2EBF2;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  --padding-start: 10px;
+  --color: #333; /* CORREÇÃO DE TEXTO ESCURO */
+  --placeholder-color: #888;
+}
+
+.payment-option {
+  border: 1px solid #e0e0e0;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: white;
+  
+  ion-item {
+    --background: transparent;
+    --color: #333;
+  }
+}
+
+.btn-confirmar {
+  --background: #{$btn-color};
+  --border-radius: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  height: 50px;
+}

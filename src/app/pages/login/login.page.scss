@@ -1,0 +1,92 @@
+// Cores baseadas no Wireframe
+$bg-color: #E0F7FA; // Azul bem claro de fundo
+$header-bg: #B2EBF2; // Azul do header
+$text-pink: #F48FB1; // Rosa do texto "Email/Senha"
+$btn-color: #4DD0E1; // Ciano do botão
+$input-border: #4DD0E1; // Borda dos inputs
+
+:host {
+  --ion-background-color: #ffffff;
+}
+
+.custom-header {
+  --background: #{$header-bg};
+  --color: #26A69A; // Texto do título (verde água escuro)
+  
+  ion-title {
+    font-weight: bold;
+    font-size: 24px;
+    letter-spacing: 2px;
+    text-align: center;
+  }
+
+  ion-icon {
+    color: #26A69A;
+  }
+}
+
+.form-container {
+  margin-top: 20px;
+}
+
+.custom-label {
+  color: $text-pink;
+  font-weight: bold;
+  font-size: 20px;
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  font-family: serif; // Tentando imitar a fonte do wireframe
+}
+
+.custom-input {
+  --background: transparent;
+  --color: #006064; /* CORRIGIDO: Texto agora é um Ciano Escuro */
+  --placeholder-color: #90a4ae; /* Cor do placeholder para garantir contraste */
+  
+  border: 2px solid $input-border;
+  border-radius: 25px;
+  margin-top: 5px;
+  padding-left: 10px;
+  height: 50px;
+}
+
+.forgot-password {
+  margin-top: 10px;
+  margin-bottom: 20px;
+  a {
+    color: #4DD0E1;
+    text-decoration: none;
+    font-size: 14px;
+  }
+}
+
+.btn-enter {
+  --background: #{$btn-color};
+  --background-activated: #26c6da;
+  --border-radius: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 20px;
+  font-family: serif;
+}
+
+.divider {
+  margin: 20px 0;
+  color: #4DD0E1;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.btn-social {
+  --border-color: #{$btn-color};
+  --color: #00838F;
+  margin-bottom: 10px;
+  --border-width: 2px;
+}
+
+.error-msg {
+  color: red;
+  text-align: center;
+  font-size: 14px;
+}

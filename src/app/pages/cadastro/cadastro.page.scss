@@ -1,0 +1,87 @@
+// Cores (mesma paleta do Login)
+$header-bg: #B2EBF2;
+$text-pink: #F48FB1;
+$btn-color: #F48FB1; // Botão rosa para cadastro (para diferenciar)
+$input-border: #4DD0E1;
+$text-color: #00838F;
+
+:host {
+  --ion-background-color: #ffffff;
+}
+
+.custom-header {
+  --background: #{$header-bg};
+  --color: #26A69A;
+  
+  ion-title {
+    font-weight: bold;
+    font-size: 24px;
+    letter-spacing: 2px;
+    text-align: center;
+  }
+}
+
+.welcome-text {
+  color: $text-color;
+  font-weight: bold;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.instruction-text {
+  color: #888;
+  font-size: 14px;
+  margin-top: 0;
+}
+
+.form-container {
+  margin-top: 20px;
+}
+
+.custom-label {
+  color: $text-pink;
+  font-weight: bold;
+  font-size: 18px;
+  display: block;
+  margin-top: 15px;
+  margin-left: 5px;
+}
+
+.custom-input {
+  --background: transparent;
+  --color: #006064; /* CORRIGIDO: Texto agora é um Ciano Escuro */
+  --placeholder-color: #90a4ae;
+  
+  border: 2px solid $input-border;
+  border-radius: 25px;
+  margin-top: 5px;
+  padding-left: 10px;
+  height: 50px;
+}
+
+.btn-register {
+  --background: #{$btn-color};
+  --background-activated: #f06292;
+  --border-radius: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 30px;
+  font-family: serif;
+  color: white;
+}
+
+.error-msg {
+  color: red;
+  text-align: center;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+.login-link {
+  margin-top: 20px;
+  a {
+    color: #4DD0E1;
+    text-decoration: none;
+    font-weight: bold;
+  }
+}

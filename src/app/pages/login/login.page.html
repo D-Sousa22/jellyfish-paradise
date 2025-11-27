@@ -1,0 +1,61 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary" class="custom-header">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" icon="arrow-back-circle-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>LOGIN</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon name="help-circle-outline" size="large"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <div class="form-container">
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      
+      <ion-label class="custom-label">Email</ion-label>
+      <ion-item lines="none" class="custom-input">
+        <ion-input type="email" formControlName="email"></ion-input>
+      </ion-item>
+
+      <ion-label class="custom-label">Senha</ion-label>
+      <ion-item lines="none" class="custom-input">
+        <ion-input type="password" formControlName="senha"></ion-input>
+      </ion-item>
+
+      <div class="forgot-password ion-text-center">
+        <a>Esqueci a senha</a>
+      </div>
+
+      <ion-button expand="block" type="submit" class="btn-enter" shape="round">
+        ENTRAR
+      </ion-button>
+
+      <p *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</p>
+
+      <div class="divider ion-text-center">
+        <span>OU</span>
+      </div>
+
+      <ion-button expand="block" fill="outline" class="btn-social" shape="round">
+        <ion-icon slot="start" name="logo-google"></ion-icon>
+        Entrar com Google
+      </ion-button>
+      
+      <ion-button expand="block" fill="outline" class="btn-social" shape="round">
+        <ion-icon slot="start" name="logo-facebook"></ion-icon>
+        Entrar com Facebook
+      </ion-button>
+
+      <div class="ion-text-center ion-margin-top">
+        <p>Não tem conta? <a [routerLink]="['/cadastro']">Cadastre-se</a></p>
+      </div>
+
+    </form>
+  </div>
+
+</ion-content>

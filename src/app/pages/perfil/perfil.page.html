@@ -1,0 +1,69 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" icon="arrow-back-circle-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>MEU PERFIL</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="user-card ion-text-center" *ngIf="user$ | async as user">
+    <div class="avatar">
+      <ion-icon name="person" size="large"></ion-icon>
+    </div>
+    <h2>Olá, Entusiasta! 🪼</h2>
+    <p>{{ user.email }}</p>
+  </div>
+
+  <h3 class="section-title">Meus Pedidos</h3>
+
+  <div class="orders-list" *ngIf="pedidos$ | async as pedidos; else loading">
+    
+    <div *ngIf="pedidos.length === 0" class="empty-state">
+      <p>Você ainda não fez nenhum pedido.</p>
+    </div>
+
+    <ion-card *ngFor="let pedido of pedidos" class="order-card">
+      <ion-card-header>
+        <div class="order-header">
+          <ion-card-subtitle>
+            {{ pedido.data | date:'dd/MM/yyyy HH:mm' }}
+          </ion-card-subtitle>
+          <ion-badge [color]="pedido.status === 'pendente' ? 'warning' : 'success'">
+            {{ pedido.status | uppercase }}
+          </ion-badge>
+        </div>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="items-summary">
+          <span *ngFor="let item of pedido.itens; let last = last">
+            {{ item.quantidade }}x {{ item.produto.nome }}<span *ngIf="!last">, </span>
+          </span>
+        </p>
+        
+        <div class="order-footer">
+          <span class="payment-method">
+            <ion-icon name="card-outline"></ion-icon> {{ pedido.metodoPagamento | uppercase }}
+          </span>
+          <span class="total-price">R$ {{ pedido.valorTotal | number:'1.2-2' }}</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+  <ng-template #loading>
+    <ion-spinner name="crescent" color="primary" class="ion-margin-top"></ion-spinner>
+  </ng-template>
+
+  <div class="logout-container">
+    <ion-button expand="block" fill="outline" color="danger" (click)="logout()">
+      <ion-icon slot="start" name="log-out-outline"></ion-icon>
+      SAIR DA CONTA
+    </ion-button>
+  </div>
+
+</ion-content>

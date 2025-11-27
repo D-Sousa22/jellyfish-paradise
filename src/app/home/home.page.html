@@ -1,0 +1,67 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button>
+        <ion-icon name="water" color="primary" size="large"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-searchbar 
+      class="custom-searchbar" 
+      placeholder="Buscar..." 
+      [(ngModel)]="termoBusca">
+    </ion-searchbar>
+
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/carrinho']">
+        <ion-icon name="cart-outline" size="large" color="primary"></ion-icon>
+      </ion-button>
+      <ion-button [routerLink]="['/perfil']">
+        <ion-icon name="person-circle-outline" size="large" color="primary"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  
+  <div class="banner-container">
+    <div class="banner-text">
+      <h2>VOLTA ÀS<br>AULAS</h2>
+      <h1 class="brand-font">Jellyfish<br>Paradise</h1>
+      <div class="price-tag">
+        <span class="old-price">R$ 100,00</span>
+        <span class="new-price">R$ 80,00</span>
+      </div>
+    </div>
+    <img src="https://cdn-icons-png.flaticon.com/512/3082/3082060.png" alt="Produto Destaque" class="banner-img">
+  </div>
+
+  <div class="categories-container ion-padding-top">
+    <div class="category-item" *ngFor="let cat of categorias">
+      <div class="circle-img">
+        <ion-icon name="fish-outline" size="large"></ion-icon>
+      </div>
+      <p>{{ cat.nome }}</p>
+    </div>
+  </div>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" size-md="4" *ngFor="let produto of produtos$ | async">
+        <ion-card class="product-card" [routerLink]="['/produtos', produto.id]">
+          <img [src]="produto.imagem" alt="{{ produto.nome }}" />
+          <ion-card-header>
+            <ion-card-title>{{ produto.nome }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p class="price">R$ {{ produto.preco | number:'1.2-2' }}</p>
+            <p class="frete">Frete grátis</p>
+            <ion-button expand="block" size="small" class="btn-buy">COMPRAR</ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

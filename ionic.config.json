@@ -1,0 +1,7 @@
+{
+  "name": "jellyfish-paradise",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
